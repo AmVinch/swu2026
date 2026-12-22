@@ -95,7 +95,7 @@ $("dday").textContent = left > 0 ? `모임까지 ${left}일 남았어요` : left
 
 $("join").onclick = () => {
   const on = $("me").classList.toggle("on");
-  $("me").textContent = on ? "🙌" : "W";
+  $("me").textContent = on ? "🙌 W" : "내 자리";
   $("join").textContent = on ? "내 불이 켜졌어요" : "참석할게요";
 };
 $("copy").onclick = async () => {
