@@ -15,7 +15,8 @@ h1{font:400 4.2rem/1.1 'Great Vibes',cursive;color:var(--red);margin:22px 0 8px}
 .bow{width:200px;max-width:70%;margin:18px auto 22px;display:block}
 .seats{display:flex;justify-content:center;gap:20px;margin:28px 0 8px}
 .seat{width:76px;font-size:.9rem}
-.seat i{display:block;width:76px;height:76px;border-radius:50%;margin-bottom:6px;border:1px dashed var(--red);background-color:#fff}
+.seat i{display:flex;align-items:center;justify-content:center;font:700 1.9rem 'Gowun Batang',serif;color:var(--red);text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;width:76px;height:76px;border-radius:50%;margin-bottom:6px;border:1px dashed var(--red);background-color:#fff}
+.seat.on i::after{content:attr(data-l)}
 .seat.on i{border:3px solid #fff;outline:1px solid var(--red);background-image:linear-gradient(90deg,#9e1a2066 50%,transparent 50%),linear-gradient(#9e1a2066 50%,transparent 50%);background-size:14px 14px}
 section{border-top:1px solid var(--line);margin-top:36px;padding-top:32px}
 h2{font:400 2.2rem 'Great Vibes',cursive;color:var(--red);line-height:1.2}
@@ -42,11 +43,11 @@ button,.btn{display:block;width:100%;margin-top:14px;padding:13px;border:1px sol
 
   <p>따뜻한 마음과 기쁨을 가득 담아<br>🏫서울여대 경제학과 16학번<br>연말 모임에 초대합니다.</p>
 
-  <div class="seats">
-    <div class="seat on"><i></i><span id="f1"></span></div>
-    <div class="seat" id="me"><i></i>나</div>
-    <div class="seat on"><i></i><span id="f2"></span></div>
-  </div>
+<div class="seats">
+  <div class="seat on"><i data-l="S"></i><span id="f1"></span></div>
+  <div class="seat" id="me"><i data-l="W"></i>나</div>
+  <div class="seat on"><i data-l="U"></i><span id="f2"></span></div>
+</div>
   <button id="join">참석할게요</button>
 
   <section>
