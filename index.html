@@ -32,6 +32,7 @@ button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.gallery:not(.open) a:nth-child(n+5){display:none}
 </style>
 </head>
 <body>
@@ -60,10 +61,13 @@ button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius
     <h2>이렇게 함께해요</h2>
     <ul id="plan"></ul>
   </section>
-<section id="memories">
+ 
+  <section id="memories">
   <h2>우리의 추억</h2>
   <div class="gallery" id="gallery"></div>
+  <button id="more" aria-expanded="false">사진 더 보기</button>
 </section>
+  
   <section>
     <a class="btn primary" id="enter" target="_blank" rel="noopener">온라인 모임 입장하기</a>
     <button id="copy">초대장 링크 복사</button>
@@ -93,7 +97,9 @@ $("intro").innerHTML = INFO.intro;
 [0,1].forEach(i => $("f"+(i+1)).textContent = INFO.friends[i]);
 INFO.plan.forEach(t => { const li = document.createElement("li"); li.textContent = t; $("plan").append(li); });
 $("enter").href = INFO.link;
+  
 const PHOTOS = ["1.jpg", "2.jpg", "3.jpg", "4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpeg","10.jpeg","11.jpeg","12.jpeg", "13.jpeg", "14.jpeg","15.jpeg","16.png","17.jpeg","18.jpeg","19.jpeg","20.jpeg","21.jpeg","22.jpeg","23.jpeg"];
+const checkMore = () => $("more").hidden = $("gallery").children.length <= 4;
 PHOTOS.forEach((src, i) => {
   const a = document.createElement("a");
   a.href = src;
@@ -101,10 +107,18 @@ PHOTOS.forEach((src, i) => {
   const img = document.createElement("img");
   img.src = src;
   img.alt = `추억 사진 ${i + 1}`;
-  img.onerror = () => a.remove();
+  img.onerror = () => { a.remove(); checkMore(); };
   a.append(img);
   $("gallery").append(a);
 });
+checkMore();
+
+$("more").onclick = () => {
+  const open = $("gallery").classList.toggle("open");
+  $("more").textContent = open ? "사진 접기" : "사진 더 보기";
+  $("more").setAttribute("aria-expanded", open);
+};
+
 const day = d => Math.floor((d.getTime() + 9*3600e3) / 864e5);
 const left = day(new Date(INFO.date)) - day(new Date());
 $("dday").textContent = left > 0 ? `모임까지 ${left}일 남았어요` : left === 0 ? "바로 오늘이에요!" : "함께해 주셔서 고마웠어요";
