@@ -17,6 +17,9 @@ p{color:var(--mist)}
 .logo{display:block;max-width:200px;margin:0 auto 24px}
 .who{color:var(--mist);font-size:.95rem;margin-bottom:10px}
 .win small{display:block;font-size:.8rem}
+.logo{display:block;max-width:200px;margin:0 auto 24px}
+.who{color:var(--mist);font-size:.95rem;margin-bottom:10px}
+.win small{display:block;font-size:.8rem}
 .windows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0}
 .win{aspect-ratio:4/3;border-radius:8px;background:var(--lamp);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
 .win.me{background:none;border:2px dashed var(--line);color:var(--mist);font-size:.9rem;transition:.4s}
@@ -36,14 +39,14 @@ button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius
 <main>
   <img class="logo" src="logo.png" alt="서울여자대학교" onerror="this.remove()">
   <p class="who">🏫서울여대 경제학과 16학번</p>
-  <h1 id="title"></h1>
+  <h1 id=""></h1>
   <p id="intro"></p>
 
-  <div class="windows" aria-hidden="true">
-    <div class="win"><span>🥂<small id="f1"></small></span></div><div class="win me" id="me">내 자리</div><div class="win"><span>🎄<small id="f2"></small></span></div>
-  </div>
-  <button class="primary" id="join">참석할게요</button>
-
+<div class="windows" aria-hidden="true">
+  <div class="win"><span>🥂<small id="f1"></small></span></div>
+  <div class="win me" id="me">내 자리</div>
+  <div class="win"><span>🎄<small id="f2"></small></span></div>
+</div>
   <section>
     <h2>모임 안내</h2>
     <dl>
@@ -69,8 +72,8 @@ button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius
 <script>
 /* ▼▼ 여기만 수정하세요 ▼▼ */
 const INFO = {
-  title: "우리 셋,<br>2026 올해의 마지막 수다",
-  friends: ["김지연", "박지영"],
+  : "우리 셋,<br>2026 올해의 마지막 수다",
+  friends: ["S", "U"],
   intro: "2016년에 만난 우리,<br>2026년도 함께 마무리하자.",
   date: "2026-12-30T20:00:00+09:00",
   when: "12월 26일 (토) 저녁 8시",
@@ -82,7 +85,7 @@ const INFO = {
 /* ▲▲ 여기까지 ▲▲ */
 
 const $ = id => document.getElementById(id);
-$("title").innerHTML = INFO.title;
+$("").innerHTML = INFO.;
 $("intro").innerHTML = INFO.intro;
 ["when","where","bring"].forEach(k => $(k).textContent = INFO[k]);
 [0,1].forEach(i => $("f"+(i+1)).textContent = INFO.friends[i]);
@@ -95,7 +98,7 @@ $("dday").textContent = left > 0 ? `모임까지 ${left}일 남았어요` : left
 
 $("join").onclick = () => {
   const on = $("me").classList.toggle("on");
-  $("me").textContent = on ? "🙌" : "내 자리";
+  $("me").textContent = on ? "🙌 U" : "내 자리";
   $("join").textContent = on ? "내 불이 켜졌어요" : "참석할게요";
 };
 $("copy").onclick = async () => {
