@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SWU 🏫서울여대 경제학과 16학번 2026 연말 모임</title>
-<meta property="og:title" content="🏫서울여대 경제 16학번 연말 모임">
+<title>서울여대 경제 16학번 연말 모임</title>
+<meta property="og:title" content="서울여대 경제 16학번 연말 모임">
 <meta property="og:description" content="각자의 자리에서 함께 한 해를 마무리해요">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -14,9 +14,6 @@ body{background:var(--deep);color:var(--snow);font-family:'Gowun Dodum',sans-ser
 main{max-width:440px;margin:0 auto;background:var(--night);min-height:100vh;padding:calc(48px + env(safe-area-inset-top)) 28px calc(40px + env(safe-area-inset-bottom));text-align:center}
 h1{font-family:'Gowun Batang',serif;font-size:2.1rem;line-height:1.45;margin-bottom:12px}
 p{color:var(--mist)}
-.logo{display:block;max-width:200px;margin:0 auto 24px}
-.who{color:var(--mist);font-size:.95rem;margin-bottom:10px}
-.win small{display:block;font-size:.8rem}
 .logo{display:block;max-width:200px;margin:0 auto 24px}
 .who{color:var(--mist);font-size:.95rem;margin-bottom:10px}
 .win small{display:block;font-size:.8rem}
@@ -38,15 +35,15 @@ button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius
 <body>
 <main>
   <img class="logo" src="logo.png" alt="서울여자대학교" onerror="this.remove()">
-  <p class="who">🏫서울여대 경제학과 16학번</p>
-  <h1 id=""></h1>
+  <p class="who">서울여대 경제학과 16학번</p>
+  <h1 id="title"></h1>
   <p id="intro"></p>
 
-<div class="windows" aria-hidden="true">
-  <div class="win"><span>🥂<small id="f1"></small></span></div>
-  <div class="win me" id="me">내 자리</div>
-  <div class="win"><span>🎄<small id="f2"></small></span></div>
-</div>
+  <div class="windows" aria-hidden="true">
+    <div class="win"><span>🥂<small id="f1"></small></span></div><div class="win me" id="me">내 자리</div><div class="win"><span>🎄<small id="f2"></small></span></div>
+  </div>
+  <button class="primary" id="join">참석할게요</button>
+
   <section>
     <h2>모임 안내</h2>
     <dl>
@@ -72,20 +69,20 @@ button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius
 <script>
 /* ▼▼ 여기만 수정하세요 ▼▼ */
 const INFO = {
-  : "우리 셋,<br>2026 올해의 마지막 수다",
+  title: "우리 셋,<br>올해의 마지막 수다",
   friends: ["S", "U"],
   intro: "2016년에 만난 우리,<br>2026년도 함께 마무리하자.",
-  date: "2026-12-30T20:00:00+09:00",
+  date: "2026-12-26T20:00:00+09:00",
   when: "12월 26일 (토) 저녁 8시",
   where: "Zoom 온라인 회의실",
-  bring: "수다떨 주둥이👄 and 주둥이에 넣을 간식🍾",
+  bring: " 떠들 주둥이👄와 주둥이에 들어갈 간식🍾",
   link: "https://zoom.us/j/0000000000",
   plan: ["셋이서 건배하기", "올해의 순간 하나씩 나누기", "대학 시절 추억 꺼내보기", "새해 목표 말하기"]
 };
 /* ▲▲ 여기까지 ▲▲ */
 
 const $ = id => document.getElementById(id);
-$("").innerHTML = INFO.;
+$("title").innerHTML = INFO.title;
 $("intro").innerHTML = INFO.intro;
 ["when","where","bring"].forEach(k => $(k).textContent = INFO[k]);
 [0,1].forEach(i => $("f"+(i+1)).textContent = INFO.friends[i]);
@@ -98,7 +95,7 @@ $("dday").textContent = left > 0 ? `모임까지 ${left}일 남았어요` : left
 
 $("join").onclick = () => {
   const on = $("me").classList.toggle("on");
-  $("me").textContent = on ? "🙌 U" : "내 자리";
+  $("me").textContent = on ? "🙌" : "W";
   $("join").textContent = on ? "내 불이 켜졌어요" : "참석할게요";
 };
 $("copy").onclick = async () => {
