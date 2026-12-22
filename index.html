@@ -30,6 +30,8 @@ ul{list-style:none;color:var(--mist)}
 button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--snow);font:inherit;text-decoration:none;cursor:pointer}
 .primary,a.primary{background:var(--lamp);border-color:var(--lamp);color:var(--deep);font-weight:bold}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 </style>
 </head>
 <body>
@@ -58,7 +60,10 @@ button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius
     <h2>이렇게 함께해요</h2>
     <ul id="plan"></ul>
   </section>
-
+<section id="memories">
+  <h2>우리의 추억</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
   <section>
     <a class="btn primary" id="enter" target="_blank" rel="noopener">온라인 모임 입장하기</a>
     <button id="copy">초대장 링크 복사</button>
@@ -88,7 +93,18 @@ $("intro").innerHTML = INFO.intro;
 [0,1].forEach(i => $("f"+(i+1)).textContent = INFO.friends[i]);
 INFO.plan.forEach(t => { const li = document.createElement("li"); li.textContent = t; $("plan").append(li); });
 $("enter").href = INFO.link;
-
+const PHOTOS = ["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg"];
+PHOTOS.forEach((src, i) => {
+  const a = document.createElement("a");
+  a.href = src;
+  a.target = "_blank";
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = `추억 사진 ${i + 1}`;
+  img.onerror = () => a.remove();
+  a.append(img);
+  $("gallery").append(a);
+});
 const day = d => Math.floor((d.getTime() + 9*3600e3) / 864e5);
 const left = day(new Date(INFO.date)) - day(new Date());
 $("dday").textContent = left > 0 ? `모임까지 ${left}일 남았어요` : left === 0 ? "바로 오늘이에요!" : "함께해 주셔서 고마웠어요";
