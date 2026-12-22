@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>서울여대 경제 16학번 연말 모임</title>
+<meta property="og:title" content="서울여대 경제 16학번 연말 모임">
+<meta property="og:description" content="각자의 자리에서 함께 한 해를 마무리해요">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--night:#9e1a20;--deep:#4d0c10;--snow:#fff;--mist:#f4d5d6;--lamp:#ffb300;--line:#c4666a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--deep);color:var(--snow);font-family:'Gowun Dodum',sans-serif;line-height:1.8;word-break:keep-all}
+main{max-width:440px;margin:0 auto;background:var(--night);min-height:100vh;padding:calc(48px + env(safe-area-inset-top)) 28px calc(40px + env(safe-area-inset-bottom));text-align:center}
+h1{font-family:'Gowun Batang',serif;font-size:2.1rem;line-height:1.45;margin-bottom:12px}
+p{color:var(--mist)}
+.logo{display:block;max-width:200px;margin:0 auto 24px}
+.who{color:var(--mist);font-size:.95rem;margin-bottom:10px}
+.win small{display:block;font-size:.8rem}
+.windows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0}
+.win{aspect-ratio:4/3;border-radius:8px;background:var(--lamp);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.win.me{background:none;border:2px dashed var(--line);color:var(--mist);font-size:.9rem;transition:.4s}
+.win.me.on{background:var(--lamp);border:0;color:var(--deep);box-shadow:0 0 28px #ffb30099}
+section{border-top:1px solid var(--line);padding:28px 0}
+h2{font-family:'Gowun Batang',serif;font-size:1.15rem;margin-bottom:14px}
+dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;text-align:left}
+dt{color:var(--lamp)}
+#dday{color:var(--lamp);margin-top:14px}
+ul{list-style:none;color:var(--mist)}
+button,a.btn{display:block;width:100%;padding:14px;margin-top:10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--snow);font:inherit;text-decoration:none;cursor:pointer}
+.primary,a.primary{background:var(--lamp);border-color:var(--lamp);color:var(--deep);font-weight:bold}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="서울여자대학교" onerror="this.remove()">
+  <p class="who">서울여대 경제학과 16학번</p>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+
+  <div class="windows" aria-hidden="true">
+    <div class="win"><span>🥂<small id="f1"></small></span></div><div class="win me" id="me">내 자리</div><div class="win"><span>🎄<small id="f2"></small></span></div>
+  </div>
+  <button class="primary" id="join">참석할게요</button>
+
+  <section>
+    <h2>모임 안내</h2>
+    <dl>
+      <dt>일시</dt><dd id="when"></dd>
+      <dt>장소</dt><dd id="where"></dd>
+      <dt>준비물</dt><dd id="bring"></dd>
+    </dl>
+    <p id="dday"></p>
+  </section>
+
+  <section>
+    <h2>이렇게 함께해요</h2>
+    <ul id="plan"></ul>
+  </section>
+
+  <section>
+    <a class="btn primary" id="enter" target="_blank" rel="noopener">온라인 모임 입장하기</a>
+    <button id="copy">초대장 링크 복사</button>
+    <p style="margin-top:20px">화면 너머에서 반갑게 만나요</p>
+  </section>
+</main>
+
+<script>
+/* ▼▼ 여기만 수정하세요 ▼▼ */
+const INFO = {
+  title: "우리 셋,<br>올해의 마지막 수다",
+  friends: ["친구 1", "친구 2"],
+  intro: "2016년에 만난 우리,<br>2026년도 함께 마무리하자.",
+  date: "2026-12-30T20:00:00+09:00",
+  when: "12월 30일 (수) 저녁 8시",
+  where: "Zoom 온라인 회의실",
+  bring: "좋아하는 음료와 간식",
+  link: "https://zoom.us/j/0000000000",
+  plan: ["셋이서 건배하기", "올해의 순간 하나씩 나누기", "대학 시절 추억 꺼내보기", "새해 소원 말하기"]
+};
+/* ▲▲ 여기까지 ▲▲ */
+
+const $ = id => document.getElementById(id);
+$("title").innerHTML = INFO.title;
+$("intro").innerHTML = INFO.intro;
+["when","where","bring"].forEach(k => $(k).textContent = INFO[k]);
+[0,1].forEach(i => $("f"+(i+1)).textContent = INFO.friends[i]);
+INFO.plan.forEach(t => { const li = document.createElement("li"); li.textContent = t; $("plan").append(li); });
+$("enter").href = INFO.link;
+
+const day = d => Math.floor((d.getTime() + 9*3600e3) / 864e5);
+const left = day(new Date(INFO.date)) - day(new Date());
+$("dday").textContent = left > 0 ? `모임까지 ${left}일 남았어요` : left === 0 ? "바로 오늘이에요!" : "함께해 주셔서 고마웠어요";
+
+$("join").onclick = () => {
+  const on = $("me").classList.toggle("on");
+  $("me").textContent = on ? "🙌" : "내 자리";
+  $("join").textContent = on ? "내 불이 켜졌어요" : "참석할게요";
+};
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $("copy").textContent = "링크를 복사했어요"; }
+  catch { $("copy").textContent = "주소창의 링크를 복사해 주세요"; }
+};
+</script>
+</body>
+</html>
