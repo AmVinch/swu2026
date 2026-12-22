@@ -70,7 +70,7 @@ button,.btn{display:block;width:100%;margin-top:14px;padding:13px;border:1px sol
   <section>
     <a class="btn primary" id="enter" target="_blank" rel="noopener">모임 입장하기</a>
     <button id="copy">초대장 링크 복사</button>
-    <div id="bgm"></div>
+    <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
   </section>
 </main>
 
@@ -86,7 +86,7 @@ const INFO = {
   plan: ["셋이서 건배하기", "올해의 순간 하나씩 나누기", "대학 시절 추억 꺼내보기", "새해 소원 말하기"]
 };
 const PHOTOS = ["1.jpg", "2.jpg", "3.jpg", "4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpeg","10.jpeg","11.jpeg","12.jpeg", "13.jpeg", "14.jpeg","15.jpeg","16.png","17.jpeg","18.jpeg","19.jpeg","20.jpeg","21.jpeg","22.jpeg","23.jpeg"];
-const VIDEO_ID = ""; // 유튜브 영상 ID
+
 /* ▲▲ 여기까지 ▲▲ */
 
 const $ = id => document.getElementById(id);
@@ -126,11 +126,19 @@ $("copy").onclick = async () => {
   catch { $("copy").textContent = "주소창의 링크를 복사해 주세요"; }
 };
 
-let played = false;
+let played = false;const bgm = $("bgm");
+let touched = false;
+const sync = () => {
+  $("music").classList.toggle("on", !bgm.paused);
+  $("music").setAttribute("aria-pressed", !bgm.paused);
+};
+bgm.onplay = bgm.onpause = sync;
+const play = () => bgm.play().catch(sync);
+play();
 document.addEventListener("click", e => {
-  if (!VIDEO_ID || played || e.target.closest("#enter")) return;
-  played = true;
-  $("bgm").innerHTML = `<iframe width="100%" height="200" style="border:0" src="https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&loop=1&playlist=${VIDEO_ID}&playsinline=1" title="배경음악" allow="autoplay; encrypted-media"></iframe>`;
+  if (e.target.closest("#music")) { touched = true; bgm.paused ? play() : bgm.pause(); }
+  else if (!touched && !e.target.closest("#enter")) { touched = true; play(); }
+  if (e.target.closest("#enter")) bgm.pause();
 });
 </script>
 </body>
